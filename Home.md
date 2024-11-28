@@ -1,10 +1,17 @@
 # Patterns
 
 * Repository
+* Singleton
+* The Asynchronous Initialization Pattern
+
+Reference: [Async OOP 2: Constructors](https://blog.stephencleary.com/2013/01/async-oop-2-constructors.html)
+
 * Fail Fast
+* DTO
 * Specification Pattern
 * Return Early
 * Short-circuiting to avoid if-else
+
 ```
   bool hasProjectDto = context.ActionArguments.TryGetValue("projectDTO", out var projectDtoObject);
   bool isProjectUpdateDto = projectDtoObject is ProjectUpdateDTO;
