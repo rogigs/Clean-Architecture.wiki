@@ -111,3 +111,7 @@ Content for the Projects section.
 ## Users
 Content for the Users section.
 
+# Queues 
+
+* sendUserIdToProject
+* sendUserIdToProjectDLQ
