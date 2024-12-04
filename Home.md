@@ -111,7 +111,20 @@ Content for the Projects section.
 ## Users
 Content for the Users section.
 
+# Performance
+
+
+
+* Monitoring with Application Insights
+* Rule to not return null values in response body
+* Message Broker with RabbitMQ
+* Asynchronous Programming
+
+_Reference:_ https://renatogroffe.medium.com/dicas-de-performance-para-apis-rest-no-asp-net-core-f2f3c66042c8
+
 # Queues 
 
 * sendUserIdToProject
 * sendUserIdToProjectDLQ
+
+
