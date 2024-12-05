@@ -79,6 +79,7 @@ _Project example:_ Clean Architecture/Application/Validations/Project/ValidateUp
   bool isProjectUpdateDto = projectDtoObject is ProjectUpdateDTO;
   bool isValidProjectDto = hasProjectDto && isProjectUpdateDto;
 ```
+- ### Outbox Pattern
 
 # Services
 
@@ -113,8 +114,6 @@ Content for the Users section.
 
 # Performance
 
-
-
 * Monitoring with Application Insights
 * Rule to not return null values in response body
 * Message Broker with RabbitMQ
@@ -123,6 +122,8 @@ Content for the Users section.
 _Reference:_ https://renatogroffe.medium.com/dicas-de-performance-para-apis-rest-no-asp-net-core-f2f3c66042c8
 
 # Queues 
+
+_Rules:_ Retry 3 times to connection and to read/get datas in queue, durable queues
 
 * sendUserIdToProject
 * sendUserIdToProjectDLQ
