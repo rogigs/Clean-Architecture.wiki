@@ -81,36 +81,25 @@ _Project example:_ Clean Architecture/Application/Validations/Project/ValidateUp
 ```
 - ### Outbox Pattern
 
-# Services
+# Services and Architecture
 
-- [Auth](#auth)
-- [Projects](#projects)
-- [Users](#users)
+- Projects
+  - It is designed using Clean Architecture.
+- Users
+  - It is designed using Clean Architecture.
 
-## Auth
+# System Design
 
-- [Responsibility](#auth_responsibility)
-- [Communication](#auth_communication)
-- [Stacks](#auth_stacks)
-- [Arch](#auth_arch)
+![diagram-export-1-15-2025-7_52_28-PM](https://github.com/user-attachments/assets/1ef34486-1bf2-4cec-bb59-ee6dafdf515f)
 
-### Responsibility
-Content for the Responsibility section of Auth.
+# Communication
 
-### Communication
-Content for the Communication section of Auth.
+![diagram-export-1-15-2025-7_31_54-PM](https://github.com/user-attachments/assets/ff48d642-b486-42be-99b1-925e193565df)
 
-### Stacks
-Content for the Stacks section of Auth.
-
-### Arch
-Content for the Architecture section of Auth.
-
-## Projects
-Content for the Projects section.
-
-## Users
-Content for the Users section.
+- Each service has its own database.
+- The Outbox standard was implemented to ensure consistency between the data of the Projects and Users services.
+- If there is an error when saving data in the Users database, it will perform a rollback.
+- The occasional inconsistency (of milliseconds) of the data is acceptable in this scenario, which is why queues are used.
 
 # Performance
 
