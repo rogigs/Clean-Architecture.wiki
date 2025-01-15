@@ -43,7 +43,7 @@ _Reference:_ [Try/Catch Considered Harmful](https://betterprogramming.pub/try-ca
 * ### DTO
 * ### Specification Pattern
 
-_Project example:_ Clean Architecture/Application/Validations/Project/ValidateUpdateProjectAttributes.cs
+_Project example:_ Projects/Application/Validations/Project/ValidateUpdateProjectAttributes.cs
 
 _Reference:_ [Specification Design Pattern](https://medium.com/@ferid.aksahin98/specification-design-pattern-210b5df70252)
 
@@ -70,7 +70,7 @@ Project example: Users/Infrastructure/Repositories/UserRepository.cs
 
 * ### Short-circuiting to avoid if-else
 
-_Project example:_ Clean Architecture/Application/Validations/Project/ValidateUpdateProjectAttributes.cs
+_Project example:_ Projects/Application/Validations/Project/ValidateUpdateProjectAttributes.cs
 
 ```
   // ValidateUpdateProjectAttributes.cs
@@ -80,6 +80,29 @@ _Project example:_ Clean Architecture/Application/Validations/Project/ValidateUp
   bool isValidProjectDto = hasProjectDto && isProjectUpdateDto;
 ```
 - ### Outbox Pattern
+
+_Project example:_ Users/Domain/Entities/OutboxMessage.cs
+
+```
+// Entity of DB Users
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Users.Domain.Entities
+{
+    [Index(nameof(OutboxMessageId))]
+    public class OutboxMessage
+    {
+        [Key]
+        public Guid OutboxMessageId { get; init; } = Guid.NewGuid();
+
+        [Required(ErrorMessage = "OutboxMessage payload is required")]
+        public required string Payload { get; set; }
+        public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+        public bool Processed { get; set; } 
+    }
+}
+```
 
 # Services and Architecture
 
